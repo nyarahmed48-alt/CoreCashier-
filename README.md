@@ -56,3 +56,36 @@ no new sales; it never means a shop cannot see or export what it already has.
 
 **No private key, ever.** Not in the app, not in this repository, not on a
 server. Licences and technician keys are signed on one machine, by hand.
+
+## On a Windows PC
+
+The till is one HTML file, so Windows needs nothing installed: double-click
+`CoreCashier.html` and Edge or Chrome opens it. Printing goes to whatever
+printer Windows already has, a USB thermal printer included, and a USB
+barcode scanner works because it types like a keyboard and the till listens
+for that.
+
+What a browser tab does not look like is a till. So:
+
+**`Start-CoreCashier.bat`** — put it in the same folder as the `.html` and
+double-click that instead. Edge opens the till maximised with no address
+bar and no tabs. Nothing is installed, nothing is copied, and it runs from
+a USB stick.
+
+To open a different edition:
+
+```
+Start-CoreCashier.bat CoreCashier_Demo.html
+```
+
+For a shop that wants the till and nothing else on the screen, change
+`--app=` to `--kiosk` in the `.bat`. That locks it full screen, with Alt+F4
+the only way out — good for a dedicated counter machine, bad for a PC that
+does other jobs too.
+
+One thing the launcher deliberately does not do is give the browser its own
+profile. A browser started with `--user-data-dir` keeps separate storage, so
+a shop that had been double-clicking the HTML would open the launcher and
+find an empty till. The books would still exist, in the other profile, but
+that is not a thing to explain to a shopkeeper at eight in the morning.
+Same browser, same profile, same books, however they open it.
